@@ -1,2 +1,42 @@
-/* For information on how to create your own theme, please refer to:
-http://ionicframework.com/docs/theming/ */
+:root {
+  --ion-color-primary: #2e7d32;
+  --ion-color-primary-rgb: 46, 125, 50;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #286e2c;
+  --ion-color-primary-tint: #438a47;
+}
+
+/* Peta mengisi penuh layar di perangkat apa pun */
+.tree-map {
+  height: 100%;
+  width: 100%;
+}
+
+/* Kartu detail pohon melayang di atas bagian bawah peta */
+.tree-map ~ ion-card {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  max-height: 60%;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+/* Responsif: di tablet/laptop, form, daftar, dan kartu tetap di tengah */
+.page-wrap,
+ion-content > ion-list,
+ion-content > ion-card {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Daftar data di layar sempit: tombol turun ke bawah teks */
+@media (max-width: 420px) {
+  ion-item h2, ion-item p { white-space: normal; }
+}
+
+/* Tinggi tetap agar tombol simpan tidak melar */
+.page-wrap > ion-button { height: 48px; }

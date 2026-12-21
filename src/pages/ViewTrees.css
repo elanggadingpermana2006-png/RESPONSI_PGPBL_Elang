@@ -1,0 +1,35 @@
+.data-page { --background: #f1f6f1; }
+
+.total {
+  max-width: 1100px;
+  margin: 12px auto 0;
+  padding: 0 12px;
+}
+
+.tree-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+.tree-card {
+  background: #ffffff;
+  border-left: 6px solid #2e7d32;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  color: #263238;
+}
+
+/* Selang-seling hijau transparan */
+.tree-card:nth-child(odd) { background: rgba(46, 125, 50, 0.14); }
+
+.tree-head { display: flex; align-items: center; gap: 10px; }
+.tree-head > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.tree-head > ion-icon { font-size: 30px; flex-shrink: 0; }
+.tree-head h2 { margin: 0; font-size: 17px; font-weight: 700; }
+
+.tree-actions { display: flex; justify-content: flex-end; gap: 8px; }

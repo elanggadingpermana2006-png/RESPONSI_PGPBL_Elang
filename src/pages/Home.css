@@ -1,0 +1,38 @@
+/* Latar hutan: gradasi + siluet pohon (SVG, tanpa file gambar) */
+.home {
+  --background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='140'%3E%3Cpath fill='%230f3d18' d='M40 20L75 90H52V140H28V90H5zM120 50L150 110H129V140H111V110H90z'/%3E%3C/svg%3E")
+      bottom left repeat-x,
+    linear-gradient(160deg, #1b5e20, #43a047 55%, #c8e6c9);
+}
+
+.home-wrap {
+  min-height: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 12px 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+}
+
+.hero > ion-icon { font-size: clamp(56px, 16vw, 88px); }
+.hero h1 { font-size: clamp(32px, 9vw, 48px); font-weight: 800; margin: 8px 0; }
+.hero p { font-size: clamp(14px, 4vw, 18px); margin-bottom: 24px; }
+
+.author ion-card-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+}
+.author ion-icon { font-size: 40px; color: var(--ion-color-primary); }
+.author h2 { font-weight: 700; margin: 2px 0; }
+
+/* Layar pendek (HP posisi mendatar) */
+@media (max-height: 500px) {
+  .hero > ion-icon { display: none; }
+  .home-wrap { padding-bottom: 24px; }
+}
