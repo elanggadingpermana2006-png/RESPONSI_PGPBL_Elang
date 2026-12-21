@@ -36,6 +36,9 @@ const ViewTrees: React.FC = () => {
         <div className="tree-grid">
           {trees.map((tree) => (
             <div className="tree-card" key={tree.id}>
+              {tree.photo && (
+                <img className="photo-preview" src={tree.photo} alt={tree.treeName} />
+              )}
               <div className="tree-head">
                 <IonIcon icon={leaf} color="primary" />
                 <div>

@@ -9,11 +9,12 @@ export interface TreeFormValues {
   description: string;
   latitude: string;
   longitude: string;
+  photo: string;
 }
 
 export const emptyForm: TreeFormValues = {
   treeName: '', species: '', diameterCm: '', heightM: '',
-  condition: 'Sehat', description: '', latitude: '', longitude: '',
+  condition: 'Sehat', description: '', latitude: '', longitude: '', photo: '',
 };
 
 export function toFormValues(t: TreeInput): TreeFormValues {
@@ -26,6 +27,7 @@ export function toFormValues(t: TreeInput): TreeFormValues {
     description: t.description,
     latitude: String(t.latitude),
     longitude: String(t.longitude),
+    photo: t.photo ?? '',
   };
 }
 
@@ -65,6 +67,7 @@ export function validateTree(
       description: v.description.trim(),
       latitude,
       longitude,
+      photo: v.photo,
     },
   };
 }

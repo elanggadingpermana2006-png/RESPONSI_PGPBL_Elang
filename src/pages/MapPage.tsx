@@ -33,6 +33,9 @@ const MapPage: React.FC = () => {
         {selected && (
           <IonCard>
             <IonCardContent>
+              {selected.photo && (
+                <img className="photo-preview" src={selected.photo} alt={selected.treeName} />
+              )}
               <h2>{selected.treeName}</h2>
               <p>{selected.species} • {selected.condition}</p>
               <p>

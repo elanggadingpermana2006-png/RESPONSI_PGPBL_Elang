@@ -3,9 +3,15 @@ import {
   IonPage, IonTitle, IonToolbar,
 } from '@ionic/react';
 import { leaf, person } from 'ionicons/icons';
+import { useTrees } from '../hooks/useTrees';
 import './Home.css';
 
-const Home: React.FC = () => (
+const kelas = ['Sehat', 'Sedang', 'Rusak'] as const;
+
+const Home: React.FC = () => {
+  const { trees, loading, error } = useTrees();
+
+  return (
   <IonPage>
     <IonHeader>
       <IonToolbar color="primary">
@@ -18,6 +24,14 @@ const Home: React.FC = () => (
           <IonIcon icon={leaf} />
           <h1>TreeTrack</h1>
           <p>Aplikasi Inventarisasi dan Pemetaan Persebaran Pohon</p>
+        </div>
+        <div className="stats">
+          {kelas.map((k) => (
+            <div className={`stat ${k.toLowerCase()}`} key={k}>
+              <b>{loading || error ? '-' : trees.filter((t) => t.condition === k).length}</b>
+              <span>{k}</span>
+            </div>
+          ))}
         </div>
         <IonCard className="author">
           <IonCardContent>
@@ -32,6 +46,7 @@ const Home: React.FC = () => (
       </div>
     </IonContent>
   </IonPage>
-);
+  );
+};
 
 export default Home;

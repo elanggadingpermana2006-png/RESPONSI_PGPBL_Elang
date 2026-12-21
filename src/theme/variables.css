@@ -33,10 +33,25 @@ ion-content > ion-card {
   margin-right: auto;
 }
 
-/* Daftar data di layar sempit: tombol turun ke bawah teks */
-@media (max-width: 420px) {
-  ion-item h2, ion-item p { white-space: normal; }
-}
 
 /* Tinggi tetap agar tombol simpan tidak melar */
 .page-wrap > ion-button { height: 48px; }
+
+/* Foto pohon */
+.photo-preview {
+  display: block;
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 8px 0;
+}
+
+.camera-video {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  background: #000;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}

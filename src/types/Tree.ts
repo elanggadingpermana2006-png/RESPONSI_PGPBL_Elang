@@ -9,6 +9,7 @@ export interface TreeInput {
   description: string;
   latitude: number;
   longitude: number;
+  photo?: string;     // data URL JPEG, boleh kosong
 }
 
 export interface Tree extends TreeInput {
